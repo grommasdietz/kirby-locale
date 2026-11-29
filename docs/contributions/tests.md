@@ -46,6 +46,8 @@ composer test:integration
 composer test -- --filter ExampleTest
 ```
 
+`RouteActionsTest` refuses static closures as route actions, because Kirby binds every route action to an object.
+
 Coverage (requires Xdebug or PCOV):
 
 ```bash
