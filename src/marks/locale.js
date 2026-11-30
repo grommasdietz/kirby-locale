@@ -1,5 +1,6 @@
 import { fetchLocales } from "../utils/locales.js";
 import { openLocaleDialog } from "../dialogs/locale.js";
+import "./locale.css";
 
 export const createLocaleMark = (pluginId) => ({
   get button() {
