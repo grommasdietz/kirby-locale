@@ -45,7 +45,6 @@ final class TestEnvironment
         static::prepareContent($paths['playground'] . '/content');
         static::prepareCache($paths['cache']);
         static::prepareAccounts($paths['accounts']);
-        static::preparePluginSandbox($paths['project'], $paths['plugins']);
 
         $defaults = [
             'roots' => [
@@ -116,7 +115,7 @@ final class TestEnvironment
             'project'    => $projectRoot,
             'playground' => $playgroundRoot,
             'cache'      => $playgroundRoot . '/site/cache',
-            'plugins'    => $playgroundRoot . '/site/plugins',
+            'plugins'    => $testsRoot . '/Fixtures/plugins',
             'accounts'   => $playgroundRoot . '/site/accounts',
         ];
     }
@@ -226,17 +225,6 @@ final class TestEnvironment
     {
         if (is_dir($accountsRoot) === false) {
             Dir::make($accountsRoot, true);
-        }
-    }
-
-    private static function preparePluginSandbox(string $projectRoot, string $pluginsRoot): void
-    {
-        Dir::remove($pluginsRoot);
-        Dir::make($pluginsRoot);
-
-        $target = $pluginsRoot . '/kirby-locale';
-        if (!symlink($projectRoot, $target)) {
-            throw new \RuntimeException('Unable to link plugin into sandbox');
         }
     }
 
