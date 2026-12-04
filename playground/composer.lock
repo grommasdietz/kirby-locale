@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae3921d4c8cc43f293d6f82ea701aa84",
+    "content-hash": "ecfcd4e50028fcc9699f69c534352df9",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -537,133 +537,6 @@
             ],
             "time": "2020-12-28T12:54:39+00:00",
             "published-time": "2020-12-28T15:05:43+00:00"
-        },
-        {
-            "name": "grommasdietz/kirby-locale",
-            "version": "3.0.0",
-            "dist": {
-                "type": "path",
-                "url": "..",
-                "reference": "ab278c75dfaf4b33c8414259dbad4d4f5288783b"
-            },
-            "require": {
-                "getkirby/composer-installer": "^1.2",
-                "php": "^8.3"
-            },
-            "conflict": {
-                "getkirby/cms": "<6.0 || >=7.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.93",
-                "getkirby/cms": "^6.0",
-                "phpunit/phpunit": "^12.5",
-                "vimeo/psalm": "^7.3.2"
-            },
-            "type": "kirby-plugin",
-            "extra": {
-                "kirby": {
-                    "compatible": "^6.0"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "GrommasDietz\\KirbyLocale\\": "lib/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "@test:unit",
-                    "@test:integration",
-                    "@test:smoke"
-                ],
-                "test:unit": [
-                    "./vendor/bin/phpunit --testsuite Unit"
-                ],
-                "test:integration": [
-                    "./vendor/bin/phpunit --testsuite Integration"
-                ],
-                "test:coverage": [
-                    "./vendor/bin/phpunit --coverage-text"
-                ],
-                "psalm": [
-                    "./vendor/bin/psalm --no-cache --show-info=true"
-                ],
-                "lint": [
-                    "./vendor/bin/php-cs-fixer fix --dry-run --diff"
-                ],
-                "lint:fix": [
-                    "./vendor/bin/php-cs-fixer fix"
-                ],
-                "format": [
-                    "@lint:fix"
-                ],
-                "setup": [
-                    "@php tools/playground-secrets.php",
-                    "composer install -d playground",
-                    "composer install"
-                ],
-                "verify": [
-                    "@verify:composer",
-                    "@lint",
-                    "@psalm",
-                    "@test",
-                    "@notices:check"
-                ],
-                "notices:generate": [
-                    "php tools/generate-third-party-notices.php"
-                ],
-                "post-update-cmd": [
-                    "@notices:generate"
-                ],
-                "update:dev": [
-                    "@composer update phpunit/phpunit vimeo/psalm friendsofphp/php-cs-fixer getkirby/cms --with-all-dependencies"
-                ],
-                "playground:update": [
-                    "@composer --working-dir=playground update --with-all-dependencies"
-                ],
-                "test:smoke": [
-                    "php tests/run.php"
-                ],
-                "release:check": [
-                    "node tools/verify-release-archive.mjs"
-                ],
-                "verify:composer": [
-                    "@composer validate --strict --no-check-version",
-                    "@composer check-platform-reqs"
-                ],
-                "notices:check": [
-                    "@notices:generate",
-                    "git diff --exit-code -- THIRD_PARTY_NOTICES.md"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Grommas Dietz",
-                    "email": "info@grommas-dietz.com",
-                    "homepage": "https://grommas-dietz.com",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Locale utilities for Kirby CMS",
-            "keywords": [
-                "kirby",
-                "kirby-cms",
-                "kirby-plugin",
-                "kirby6",
-                "locale",
-                "locales"
-            ],
-            "support": {
-                "issues": "https://github.com/grommasdietz/kirby-locale/issues",
-                "source": "https://github.com/grommasdietz/kirby-locale",
-                "docs": "https://github.com/grommasdietz/kirby-locale/blob/main/README.md"
-            },
-            "transport-options": {
-                "relative": true
-            }
         },
         {
             "name": "laminas/laminas-escaper",
@@ -1521,9 +1394,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "grommasdietz/kirby-locale": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
