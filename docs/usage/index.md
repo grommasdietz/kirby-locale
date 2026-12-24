@@ -1,14 +1,10 @@
 # Usage
 
-Kirby Locale adds locale marks to writer fields and lets editors set a per‑page title locale via Panel dialogs.
+Kirby Locale marks text in another language, so browsers, screen readers and search engines read it correctly.
 
 ## Writer mark
 
-The `locale` mark wraps selected text in a `<span lang="…">` tag. Editors pick the language from a searchable dropdown populated with ISO 639‑1 codes.
-
-### Enabling the mark
-
-Add `locale` to the `marks` list of any Writer field:
+Add `locale` to the `marks` of a Writer field:
 
 ```yml
 # site/blueprints/pages/default.yml
@@ -21,89 +17,80 @@ fields:
       - locale
 ```
 
-The mark then appears in the writer toolbar. Once applied, the selection gets wrapped in `<span lang="en">Example</span>`.
+The button opens a list of locales. The selection is saved as `<span class="notranslate" lang="fr" translate="no">`, which also keeps translation tools away from it. Choose the empty option to remove the mark.
 
-## Title locale
+## Locale field
 
-The optional select field in Kirby's page create and title rename dialogs can be activated individually based on `intendedTemplate` and saves `title_locale` to your content. In this way the `lang` attribute can be set flexible across the markup.
-
-### Enabling title locale
-
-Enable it per template in `site/config/config.php`:
-
-```php
-return [
-    'grommasdietz.locale.intendedTemplate' => 'project',
-];
-```
-
-For multiple templates:
-
-```php
-return [
-    'grommasdietz.locale.intendedTemplate' => [
-        'project',
-        'note',
-    ],
-];
-```
-
-When enabled, the page create and change‑title dialogs gain a locale dropdown. The chosen value is stored in the page's content file as `title_locale`. Retrieve it in templates with `$page->title_locale()`.
-
-If your deployment runs cleanup commands such as `kirby clean:content`, declare `title_locale` as a hidden field in the affected blueprints:
+The field `locale` is a select field with the languages of the site and of ISO 639-1. It works anywhere in a blueprint:
 
 ```yml
 fields:
-  title_locale:
-    type: hidden
-    translate: false # optional
+  original_language:
+    type: locale
+    label: Original language
 ```
 
-## Custom integrations
+It takes the options of Kirby's [select field](https://getkirby.com/docs/reference/panel/fields/select). Its own `options` replace the list. One more option belongs to this field:
 
-Need the locale list elsewhere? Reuse the shared dataset via the plugin's API endpoints:
+| Option   | Default | Description                                                 |
+| -------- | ------- | ----------------------------------------------------------- |
+| `hidden` | `false` | Keeps the field out of the form, but not out of the dialogs |
 
-- `GET grommasdietz/locale/locales` — returns the raw locale definitions (code, name, group, source)
-- `GET grommasdietz/locale/options` — returns the grouped select options shown in the dialogs
+### Title locale
 
-Fetch the data inside custom Panel plugins or fields with Kirby's [`window.panel.api`](https://getkirby.com/docs/reference/panel/api#api-client) and wire it into your UI of choice. The API payloads stay in sync with the Writer mark and dialog pickers, so every consumer uses the same locale catalogue.
+A field with the name `title_locale` belongs to the title of the page. The dialog that changes the title and slug shows it as well. To ask for it when a page is created, list it in Kirby's [`create.fields`](https://getkirby.com/docs/reference/panel/blueprints/page#create):
 
-## Locale sources
+```yml
+# site/blueprints/pages/project.yml
+create:
+  fields:
+    - title_locale
 
-The Writer dialog and the title selector share a single locale collector. Entries are deduplicated and gathered in this order:
+fields:
+  title_locale:
+    type: locale
+    hidden: true
+    translate: false # optional, one locale for all languages
+```
 
-1. `kirby()->option('grommasdietz.locale.locales')`
-2. Kirby's configured site languages
-3. The bundled ISO 639-1 catalog (unless disabled)
+Read it in a template with `$page->title_locale()`.
 
-Values must be associative arrays that include at least a `code` and `name`, with an optional `group`. The kirby option `'grommasdietz.locale.locales'` may also be a closure that returns such an array at runtime.
+Editors who may not update the page see the field, but can't change it.
 
-Set the Kirby option `'grommasdietz.locale.catalog'` to `false` to disable the ISO fallback entirely, or pass a custom array to replace it.
+## Locales
 
-## Optional configuration
+The Writer mark and the field share one list. It has each code once, in this order:
 
-Define custom labels or additional locales in `site/config/config.php`:
+1. The locales of your config
+2. The languages of the site
+3. The ISO 639-1 catalog
+
+Names appear in the language of the Panel. This needs the PHP extension `intl`. Without it, they are in English.
+
+Add your own locales, or change the name of one, in `site/config/config.php`:
 
 ```php
 return [
     'grommasdietz.locale.locales' => [
-        ['code' => 'en-GB', 'name' => 'English, United Kingdom'],
-        ['code' => 'en-US', 'name' => 'English, United States'],
+        ['code' => 'en-GB', 'name' => 'British English'],
+        ['code' => 'de-CH', 'name' => ['en' => 'Swiss German', 'de' => 'Schweizerdeutsch'], 'group' => 'Dialects'],
     ],
-    // Optional: disable the ISO fallback if you only want the entries above
-    // 'grommasdietz.locale.catalog' => false,
 ];
 ```
 
-Each entry must provide a `code` and `name` (and optionally `group`). You can also supply a closure for the Kirby option if the list should be computed dynamically. The same dataset powers both the Writer mark and the title dialogs, so you only need to maintain it once.
+Only `code` is required. The option can also be a closure that returns the list.
 
-## API routes
+Set `grommasdietz.locale.catalog` to `false` to leave out ISO 639-1, or to a list of your own.
 
-| Route                              | Method | Description                           |
-| ---------------------------------- | ------ | ------------------------------------- |
-| `grommasdietz/locale/locales`      | GET    | Locale list for the current site      |
-| `grommasdietz/locale/options`      | GET    | Dropdown options for the locale field |
-| `grommasdietz/locale/title-locale` | GET    | Stored title locale for a page        |
+## Upgrade from version 3
+
+Version 4 uses Kirby's own dialog for new pages. The blueprint alone now decides where the title locale appears, and saved content stays as it is.
+
+1. Remove `grommasdietz.locale.intendedTemplate` from the config.
+2. In the blueprint of each of these templates, change the field `title_locale` from `type: hidden` to `type: locale` with `hidden: true`, or add it.
+3. Add `title_locale` to `create.fields` of these blueprints.
+
+The API routes `grommasdietz/locale/locales`, `options` and `title-locale` are gone. Use the field `locale` in your own forms. In PHP, `GrommasDietz\KirbyLocale\Locales::options($kirby)` returns the list.
 
 ---
 

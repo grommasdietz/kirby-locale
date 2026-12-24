@@ -204,12 +204,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
-      '@formatjs/intl-displaynames':
-        specifier: ^8.0.6
-        version: 8.0.6
-      '@formatjs/intl-locale':
-        specifier: ^5.6.0
-        version: 5.6.0
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -526,24 +520,6 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
-
-  '@formatjs/fast-memoize@3.1.8':
-    resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
-
-  '@formatjs/intl-displaynames@8.0.6':
-    resolution: {integrity: sha512-okGzo7BpIJpTWwM2FduTAxW/R8MkGMjsBIDLCRJNqV8sTpnF7AidHlOGBqZE2vXKlxT1oMEeZhmSAM2V+9lGuw==}
-
-  '@formatjs/intl-getcanonicallocales@4.0.1':
-    resolution: {integrity: sha512-jGDcQ1Z0zbsuZE3gWg8gK6gI6tao2p6CTuLi4GSaFnYGHxK8C8TvXHx8vTEge66x2KqKNXKwu1qenDYPN7xefg==}
-
-  '@formatjs/intl-locale@5.6.0':
-    resolution: {integrity: sha512-Z+pa4rCr5yR/PApU9Vfc5q/D/ICgOAJSyUu6pOtyRyC3axdoTSXfmbZ5k9OCXnmRF4wSB6U547Vl2CLxqp2VLA==}
-
-  '@formatjs/intl-localematcher@0.10.4':
-    resolution: {integrity: sha512-G8uaHxciSKWiKRuBsB/kXd1401ZFXn9OB6N6wXH831b5ffJAnTUOH0dNOvPbMojAntwzvIohGoB8Av+D/yiB+A==}
-
-  '@formatjs/intl-supportedvaluesof@3.2.0':
-    resolution: {integrity: sha512-tF646oBF2kiJHJonvATcvsrBSPB+czX/Vj24Bxn11RvDlz/xveBVWhx8aylcVsTujU1UUb8Ml7Dy8S6btg6O2w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3168,27 +3144,6 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
-
-  '@formatjs/fast-memoize@3.1.8': {}
-
-  '@formatjs/intl-displaynames@8.0.6':
-    dependencies:
-      '@formatjs/intl-localematcher': 0.10.4
-
-  '@formatjs/intl-getcanonicallocales@4.0.1': {}
-
-  '@formatjs/intl-locale@5.6.0':
-    dependencies:
-      '@formatjs/intl-getcanonicallocales': 4.0.1
-      '@formatjs/intl-supportedvaluesof': 3.2.0
-
-  '@formatjs/intl-localematcher@0.10.4':
-    dependencies:
-      '@formatjs/fast-memoize': 3.1.8
-
-  '@formatjs/intl-supportedvaluesof@3.2.0':
-    dependencies:
-      '@formatjs/fast-memoize': 3.1.8
 
   '@humanfs/core@0.19.2':
     dependencies:

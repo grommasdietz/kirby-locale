@@ -27,18 +27,6 @@ PostCSS is configured in `postcss.config.cjs` (autoprefixer by default).
 
 ---
 
-## ISO data generation
-
-The ISO 639‑1 code list and translated names are generated from CLDR source data:
-
-```bash
-pnpm generate:iso
-```
-
-This runs `scripts/generate-iso-data.mjs` and writes the output to `resources/`.
-
----
-
 ## Dependency updates and CI
 
 Update the root development dependencies, playground and Node tooling separately:

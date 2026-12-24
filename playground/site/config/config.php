@@ -4,5 +4,4 @@ return [
     ...(require dirname(__DIR__, 3) . '/tools/playground-secrets.php'),
     'debug' => true,
     'languages' => true,
-    'grommasdietz.locale.intendedTemplate' => ['article', 'home'],
 ];
