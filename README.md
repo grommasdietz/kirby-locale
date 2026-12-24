@@ -1,6 +1,6 @@
 # Kirby Locale
 
-Locale utilities for [Kirby CMS](https://getkirby.com) adds a Writer mark and an optional dialog select field so editors can tag language-specific fragments and store per-page title locales.
+Mark text in another language in [Kirby CMS](https://getkirby.com). The plugin adds a Writer mark for single words and phrases, and a field for the language of a page title.
 
 ![Cover image showing an example of the plugin in use](/.github/assets/hero-image.png)
 
@@ -18,7 +18,7 @@ composer require grommasdietz/kirby-locale
 ```
 
 > [!TIP]
-> If you don’t use Composer, you can download this repository and copy it to `site/plugins/kirby-locale`.
+> For a manual install, download the **Source code (zip)** archive of a GitHub release and copy it to `site/plugins/kirby-locale`.
 
 ## Quickstart
 
@@ -38,15 +38,26 @@ The Writer displays the locale mark in the toolbar and highlights tagged segment
 
 ### Title locales
 
-Activate the title locale selector via `grommasdietz.locale.intendedTemplate` in `site/config/config.php`. For a single template:
+Add a field `title_locale` to a page blueprint. Editors then choose the locale together with the title, also for new pages:
 
-```php
-return [
-    'grommasdietz.locale.intendedTemplate' => 'project',
-];
+```yaml
+create:
+  fields:
+    - title_locale
+
+fields:
+  title_locale:
+    type: locale
+    hidden: true
 ```
 
-See [usage](docs/usage/index.md) for multiple templates, custom locales and API routes.
+Use it in a template:
+
+```php
+<h1 lang="<?= $page->title_locale()->esc('attr') ?>"><?= $page->title()->esc() ?></h1>
+```
+
+See [usage](docs/usage/index.md) for the options of the field, your own locales and the upgrade from version 3.
 
 ### Documentation
 

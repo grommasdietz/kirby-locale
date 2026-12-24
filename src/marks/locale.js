@@ -1,39 +1,41 @@
-import { fetchLocales } from "../utils/locales.js";
-import { openLocaleDialog } from "../dialogs/locale.js";
 import "./locale.css";
 
-export const createLocaleMark = (pluginId) => ({
+/**
+ * Marks a selection in the Writer as text in another language,
+ * which also keeps translation tools away from it
+ */
+export default {
   get button() {
     return {
       icon: "translate",
-      label: window.panel.$t(`${pluginId.replace("/", ".")}.label`),
+      label: window.panel.t("grommasdietz.locale.label"),
     };
   },
 
   commands() {
-    return async () => {
-      const currentAttrs = this.editor.getMarkAttrs("locale") || {};
-      const currentValue =
-        typeof currentAttrs.lang === "string" ? currentAttrs.lang : "";
+    return () => {
+      const { dialog } = window.panel;
 
-      const locales = await fetchLocales(pluginId);
-      const result = await openLocaleDialog({
-        pluginId,
-        value: currentValue,
-        locales,
-      });
+      // as Kirby does for links, Chromium can crash when a dialog opens
+      // on top of a selection. The editor keeps its own.
+      window.getSelection()?.removeAllRanges();
 
-      if (result === false) {
-        return;
-      }
+      dialog.open("locale", {
+        query: { locale: this.editor.getMarkAttrs("locale").lang ?? "" },
+        on: {
+          cancel: () => this.editor.focus(),
+          submit: ({ locale }) => {
+            dialog.close();
 
-      if (!result) {
-        this.remove();
-        return;
-      }
+            if (locale) {
+              this.update({ lang: locale });
+            } else {
+              this.remove();
+            }
 
-      this.update({
-        lang: result,
+            this.editor.focus();
+          },
+        },
       });
     };
   },
@@ -43,43 +45,19 @@ export const createLocaleMark = (pluginId) => ({
   },
 
   get schema() {
+    const getAttrs = (dom) => ({ lang: dom.getAttribute("lang") });
+
     return {
-      attrs: {
-        lang: {
-          default: null,
-        },
-      },
+      attrs: { lang: { default: null } },
       parseDOM: [
-        {
-          tag: "span[translate=\"no\"][lang]",
-          getAttrs: (dom) => {
-            const lang = dom.getAttribute("lang");
-
-            return {
-              lang,
-            };
-          },
-        },
-        {
-          tag: "span.notranslate[lang]",
-          getAttrs: (dom) => {
-            const lang = dom.getAttribute("lang");
-
-            return {
-              lang,
-            };
-          },
-        },
+        { tag: 'span[translate="no"][lang]', getAttrs },
+        { tag: "span.notranslate[lang]", getAttrs },
       ],
-      toDOM: (node) => {
-        const attrs = {
-          class: "notranslate",
-          lang: node.attrs.lang || null,
-          translate: "no",
-        };
-
-        return ["span", attrs, 0];
-      },
+      toDOM: ({ attrs }) => [
+        "span",
+        { class: "notranslate", lang: attrs.lang || null, translate: "no" },
+        0,
+      ],
     };
   },
-});
+};

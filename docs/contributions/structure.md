@@ -12,7 +12,7 @@ These files are required at runtime and must stay in release archives:
 - `index.js` / `index.css` — Compiled Panel assets (keep committed)
 - `lib` — PHP source (`GrommasDietz\\KirbyLocale\\`)
 - `translations` — UI translations (10 locales)
-- `resources` — ISO 639‑1 code data and translated names
+- `resources` — ISO 639‑1 codes with their English names
 
 ---
 
@@ -21,7 +21,6 @@ These files are required at runtime and must stay in release archives:
 The following live in the repository but are excluded from release archives:
 
 - `src` — Panel source for kirbyup
-- `scripts` — Data generation scripts (ISO data)
 - `playground` — Local Kirby site for integration and browser tests
 - `tests` — PHPUnit and Playwright suites
 - `tools` — Local helper scripts

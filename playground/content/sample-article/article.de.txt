@@ -6,4 +6,4 @@ Text: <p>Das ist ein <span class="notranslate" translate="no" lang="en">English 
 
 ----
 
-Title-locale: ja
+Title-locale: de

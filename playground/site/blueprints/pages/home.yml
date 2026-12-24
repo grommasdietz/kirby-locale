@@ -1,6 +1,9 @@
 title: Home
 
 fields:
+  title_locale:
+    type: locale
+    translate: false
   text:
     type: writer
     marks:

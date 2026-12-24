@@ -51,12 +51,10 @@ STYLE_GUIDE.md export-ignore
 dist/ export-ignore
 docs/ export-ignore
 licenses/ export-ignore
-scripts/ export-ignore
 src/ export-ignore
 tests/ export-ignore
 tools/ export-ignore
 
 .node-version export-ignore
 kirby/ export-ignore
-resources/source/ export-ignore
 index.dev.js export-ignore

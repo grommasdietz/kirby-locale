@@ -11,6 +11,11 @@ async function loginToPanel(page) {
   await page.waitForURL(/\/panel/);
 }
 
+const groupsOf = (select) =>
+  select
+    .locator("optgroup")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("label")));
+
 async function openRenameDialog(page, modelId) {
   await page.goto(`/panel/pages/${modelId}`);
   await page.waitForLoadState("networkidle");
@@ -25,62 +30,75 @@ test.describe("Panel integration", () => {
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   });
 
-  test("writer locale mark opens a grouped locale picker", async ({ page }) => {
+  test("writer locale mark tags the selected text", async ({ page }) => {
     await loginToPanel(page);
     await page.goto("/panel/pages/home");
     await page.waitForLoadState("networkidle");
 
     const editor = page.locator(".ProseMirror").first();
-    await editor.click();
-    await editor.dblclick();
+    const marked = editor.locator("span.notranslate[lang]");
+    await editor.locator("p").first().click({ position: { x: 5, y: 5 } });
+    await page.keyboard.press("ControlOrMeta+A");
+    await page.getByRole("button", { name: "Locale", exact: true }).click();
 
-    const localeButton = page.getByRole("button", { name: "Locale" });
-    await expect(localeButton).toBeVisible();
-    await localeButton.click();
+    const select = page.locator('.k-dialog select[name="locale"]');
+    await expect(select).toBeVisible();
+    expect(await groupsOf(select)).toEqual(["Site languages", "Other languages"]);
+    expect(await select.locator("option").count()).toBeGreaterThan(50);
 
-    const localeSelect = page.locator('select[name="locale"]');
-    await expect(localeSelect).toBeVisible();
-    const optionCount = await page
-      .locator('select[name="locale"] option')
-      .count();
-    expect(optionCount).toBeGreaterThan(50);
+    await select.selectOption("fr");
+    await page.locator(".k-dialog").getByRole("button", { name: "Ok", exact: true }).click();
+    await expect(marked).toHaveCount(1);
+    await expect(marked).toHaveAttribute("lang", "fr");
+    await expect(marked).toHaveAttribute("translate", "no");
 
-    const groups = await page
-      .locator('select[name="locale"] optgroup')
-      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("label")));
-
-    expect(groups).toContain("Site languages");
-    expect(groups).toContain("Other languages");
+    // the dialog starts with the saved locale and removes the mark without one
+    await page.keyboard.press("ControlOrMeta+A");
+    await page.getByRole("button", { name: "Locale", exact: true }).click();
+    await expect(select).toHaveValue("fr");
+    await select.selectOption("");
+    await page.locator(".k-dialog").getByRole("button", { name: "Ok", exact: true }).click();
+    await expect(marked).toHaveCount(0);
   });
 
-  test("rename dialog injects title locale only for enabled templates", async ({
+  test("rename dialog shows the locale of blueprints with the field", async ({
     page,
   }) => {
     await loginToPanel(page);
 
-    await openRenameDialog(page, "home");
-    await expect(page.locator('select[name="title_locale"]')).toBeVisible();
+    await openRenameDialog(page, "sample-article");
+    const select = page.locator('.k-dialog select[name="title_locale"]');
+    await expect(select).toHaveValue("en");
+    expect(await groupsOf(select)).toEqual(["Site languages", "Other languages"]);
 
-    const groups = await page
-      .locator('select[name="title_locale"] optgroup')
-      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("label")));
-
-    expect(groups).toContain("Site languages");
-    expect(groups).toContain("Other languages");
-
-    await page.keyboard.press("Escape");
-    await openRenameDialog(page, "sandbox");
+    await select.selectOption("la");
+    await page.locator(".k-dialog").getByRole("button", { name: "Change" }).click();
+    await expect(page.locator(".k-dialog")).toHaveCount(0);
+    // `hidden: true` keeps the field out of the form
     await expect(page.locator('select[name="title_locale"]')).toHaveCount(0);
+
+    await openRenameDialog(page, "sample-article");
+    await expect(select).toHaveValue("la");
+    await select.selectOption("en");
+    await page.locator(".k-dialog").getByRole("button", { name: "Change" }).click();
+    await expect(page.locator(".k-dialog")).toHaveCount(0);
+
+    await openRenameDialog(page, "sandbox");
+    await expect(page.locator('.k-dialog input[name="title"]')).toBeVisible();
+    await expect(select).toHaveCount(0);
   });
 
-  test("create dialog shows locale field for enabled templates", async ({
-    page,
-  }) => {
+  test("form shows the field as a select", async ({ page }) => {
+    await loginToPanel(page);
+    await page.goto("/panel/pages/home");
+    await expect(page.locator('.k-locale-field select[name="title_locale"]')).toBeVisible();
+  });
+
+  test("create dialog of Kirby shows the field", async ({ page }) => {
     await loginToPanel(page);
     await page.goto("/panel");
     await page.waitForLoadState("networkidle");
 
-    // Open the create dialog from the site's pages section
     const createResponse = page.waitForResponse((response) =>
       response.url().includes("/fields/pages/create") &&
       response.request().method() === "GET"
@@ -88,11 +106,8 @@ test.describe("Panel integration", () => {
     await page.getByRole("button", { name: "Add" }).first().click();
     expect((await createResponse).status()).toBe(200);
 
-    // Wait for dialog fields to load
-    await expect(page.locator('input[name="title"]')).toBeVisible();
-
-    // Locale field should appear for enabled templates (article is the
-    // first available template in the playground and therefore auto-selected)
-    await expect(page.locator('select[name="title_locale"]')).toBeVisible();
+    // article is the first template of the playground
+    await expect(page.locator('.k-dialog input[name="title"]')).toBeVisible();
+    await expect(page.locator('.k-dialog select[name="title_locale"]')).toBeVisible();
   });
 });

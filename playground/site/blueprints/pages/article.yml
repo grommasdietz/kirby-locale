@@ -1,6 +1,13 @@
 title: Article
 
+create:
+  fields:
+    - title_locale
+
 fields:
+  title_locale:
+    type: locale
+    hidden: true
   text:
     type: writer
     marks:
