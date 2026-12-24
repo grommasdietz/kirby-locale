@@ -1,3 +1,14 @@
+# [4.0.0](https://github.com/grommasdietz/kirby-locale/compare/v3.0.0...v4.0.0) (2026-12-24)
+
+* feat!: show the title locale in Kirby's own dialogs ([13e199b](https://github.com/grommasdietz/kirby-locale/commit/13e199b7321bfeabbf95f9cb7966517541a1aacf))
+
+### BREAKING CHANGES
+
+* add the field `title_locale` with `type: locale` to a
+  page blueprint and to its `create.fields`. The option
+  `intendedTemplate` and the API routes for the locales are gone. Existing
+  content stays valid. See "Upgrade from version 3" in the usage guide.
+
 # [3.0.0](https://github.com/grommasdietz/kirby-locale/compare/v2.1.5...v3.0.0) (2026-11-24)
 
 
