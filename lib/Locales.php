@@ -20,7 +20,7 @@ final class Locales
     /**
      * Options of a select, with the languages of the site in the first group
      *
-     * @param string $current Stays in the list if it is a valid locale without an option
+     * @param $current Stays in the list if it is a valid locale without an option
      * @return list<Option>
      */
     public static function options(App $kirby, string $current = ''): array

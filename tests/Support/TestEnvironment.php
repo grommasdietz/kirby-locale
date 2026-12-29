@@ -1,13 +1,13 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\KirbyLocale\Tests\Support;
 
+use FilesystemIterator;
 use Kirby\Cms\App;
 use Kirby\Exception\DuplicateException;
 use Kirby\Filesystem\Dir;
-use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 

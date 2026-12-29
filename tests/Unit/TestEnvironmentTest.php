@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\KirbyLocale\Tests\Unit;
 
-use Kirby\Cms\App;
 use GrommasDietz\KirbyLocale\Tests\Support\TestEnvironment;
 use GrommasDietz\KirbyLocale\Tests\TestCase;
+use Kirby\Cms\App;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -26,9 +26,9 @@ final class TestEnvironmentTest extends TestCase
     public function testAllowsConfigOverrides(): void
     {
         $kirby = TestEnvironment::boot([
-          'options' => [
-            'debug' => true,
-          ],
+            'options' => [
+                'debug' => true,
+            ],
         ]);
 
         $this->assertTrue($kirby->option('debug'));
