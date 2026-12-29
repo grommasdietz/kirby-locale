@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /**
  * PHPUnit bootstrap for Kirby plugin tests.
@@ -10,7 +10,6 @@ declare(strict_types=1);
  * - Registers the playground-aware TestEnvironment helper
  * - Exposes the shared PHPUnit base TestCase
  */
-
 $rootAutoload = __DIR__ . '/../vendor/autoload.php';
 $playgroundAutoload = __DIR__ . '/../playground/vendor/autoload.php';
 

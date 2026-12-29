@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\KirbyLocale\Tests\Integration;
 
@@ -18,7 +18,7 @@ final class AutoloadTest extends TestCase
 
         $process = proc_open([PHP_BINARY, dirname(__DIR__) . '/Fixtures/release-probe.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         self::assertIsResource($process);
-        $output = (string) stream_get_contents($pipes[1]) . (string) stream_get_contents($pipes[2]);
+        $output = (string)stream_get_contents($pipes[1]) . (string)stream_get_contents($pipes[2]);
         proc_close($process);
 
         self::assertSame('183 options', trim($output));
